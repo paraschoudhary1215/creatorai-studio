@@ -3,122 +3,188 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CreatorAI Studio</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#090b14;color:#fff;font-family:Arial,sans-serif}
-header{padding:20px;border-bottom:1px solid #25283a;display:flex;justify-content:space-between;align-items:center}
+header{height:70px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #25283a;background:#101321;position:sticky;top:0;z-index:5}
 .logo{font-size:21px;font-weight:bold;color:#a78bfa}
-.tag{background:#25203d;color:#c4b5fd;padding:7px 12px;border-radius:20px;font-size:12px}
-main{max-width:850px;margin:35px auto;padding:18px}
-h1{font-size:34px;margin-bottom:10px}
-p{color:#a5a8ba;line-height:1.6}
-.panel{background:#141827;border:1px solid #292e43;border-radius:16px;padding:20px;margin-top:25px}
-label{display:block;margin:17px 0 8px;font-weight:bold}
-textarea,select{width:100%;background:#090e1c;color:white;border:1px solid #343b53;border-radius:10px;padding:14px;font-size:15px}
-textarea{height:130px;resize:vertical}
-select{height:48px}
+nav{color:#aaa;font-size:13px}
+.hero{text-align:center;padding:55px 18px 30px}
+.hero h1{font-size:clamp(30px,6vw,48px);margin:0 0 14px}
+.hero h1 span{color:#a78bfa}
+.hero p{color:#a6a9bb;line-height:1.7;max-width:600px;margin:auto}
+.tag{display:inline-block;background:#24203e;color:#c4b5fd;padding:8px 14px;border-radius:20px;font-size:12px;margin-bottom:18px}
+main{max-width:850px;margin:auto;padding:15px}
+.panel{background:#141827;border:1px solid #292e43;border-radius:18px;padding:23px;margin:20px 0}
+h2{font-size:22px;margin-top:0}
+label{display:block;margin:19px 0 9px;font-weight:bold}
+textarea,select,input{width:100%;background:#090e1c;color:white;border:1px solid #343b53;border-radius:10px;padding:14px;font-size:15px}
+textarea{height:150px;resize:vertical;line-height:1.6}
+select{height:49px}
 button{border:0;border-radius:10px;padding:14px 18px;font-size:15px;font-weight:bold;cursor:pointer}
-.primary{background:linear-gradient(90deg,#7655ef,#a855f7);color:white;width:100%;margin-top:20px}
-.secondary{background:#292e43;color:white}
-.result{margin-top:20px}
-.scene{padding:15px;margin:12px 0;background:#20263a;border-radius:12px;border-left:4px solid #9b79ff}
-.scene h3{margin:0 0 8px}
-.scene p{margin:5px 0}
-.small{font-size:12px;color:#a5a8ba}
-footer{text-align:center;padding:30px;color:#777;font-size:12px}
+.primary{background:linear-gradient(90deg,#7655ef,#a855f7);color:white;width:100%;margin-top:23px}
+.secondary{background:#292e43;color:white;margin-top:12px}
+button:disabled{opacity:.5}
+.small{font-size:12px;color:#a5a8ba;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.scene{padding:17px;margin:13px 0;background:#20263a;border-radius:12px;border-left:4px solid #9b79ff}
+.scene h3{margin:0 0 10px}
+.scene p{color:#c4c8d8;line-height:1.6}
+.scene .visual{font-size:12px;color:#a78bfa}
+#result{margin-top:25px}
+.empty{text-align:center;color:#888;padding:25px 5px}
+footer{text-align:center;padding:30px;color:#777;border-top:1px solid #25283a;margin-top:40px}
+.status{color:#80e0b0;font-size:12px}
+@media(max-width:550px){.grid{grid-template-columns:1fr}.hero{padding-top:35px}.panel{padding:17px}}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">✦ CreatorAI Studio</div>
-<div class="tag">BETA VERSION</div>
+<nav>AI VIDEO CREATOR</nav>
 </header>
 
+<section class="hero">
+<div class="tag">✦ YOUR CREATIVE AI WORKSPACE</div>
+<h1>Create Amazing <span>AI Videos</span></h1>
+<p>Turn your imagination into stories and scene-by-scene video storyboards. Your creative journey starts here.</p>
+</section>
+
 <main>
-<h1>Create Amazing AI Videos 🎬</h1>
-<p>Turn your story into a scene-by-scene video storyboard. Your AI video creation journey starts here.</p>
-
 <div class="panel">
-<h2>✨ Create your video</h2>
+<h2>🎬 Create Your Video</h2>
+<p class="small">Enter your story and customize your video settings.</p>
 
-<label>Your Story / Script</label>
-<textarea id="story" placeholder="Write your story here... Example: Once upon a time, a brave boy discovered a magical forest..."></textarea>
+<label for="story">Your Story / Script</label>
+<textarea id="story" placeholder="Write your story here...&#10;&#10;Example: A brave boy discovers a magical forest and meets a friendly dragon..."></textarea>
 
-<label>Video Duration</label>
+<div class="grid">
+<div>
+<label for="duration">Video Duration</label>
 <select id="duration">
-<option value="5">5 Minutes</option>
+<option value="1">1 Minute</option>
+<option value="5" selected>5 Minutes</option>
 <option value="10">10 Minutes</option>
-<option value="1">1 Minute (Test)</option>
 </select>
-
-<label>Video Style</label>
+</div>
+<div>
+<label for="style">Video Style</label>
 <select id="style">
 <option>3D Cartoon Animation</option>
 <option>2D Cartoon Animation</option>
 <option>Anime</option>
 <option>Realistic Cinematic</option>
 </select>
+</div>
+</div>
 
-<label>Voice Language</label>
+<label for="language">Voice Language</label>
 <select id="language">
 <option>Hindi</option>
 <option>English</option>
 </select>
 
-<button class="primary" onclick="generate()">✨ Generate Storyboard</button>
-<div id="result" class="result"></div>
+<button class="primary" id="generateBtn" onclick="generate()">✨ Generate Storyboard</button>
+<div id="status" class="small"></div>
+<div id="result">
+<div class="empty">🎥 Your storyboard will appear here.</div>
+</div>
+</div>
+
+<div class="panel">
+<h2>🚀 Coming Soon</h2>
+<div class="grid">
+<div class="scene">🎨 <b>AI Image Generator</b><p class="small">Create characters and scene images.</p></div>
+<div class="scene">🎙️ <b>AI Voiceover</b><p class="small">Hindi and English narration.</p></div>
+<div class="scene">🎞️ <b>AI Animation</b><p class="small">Bring your characters to life.</p></div>
+<div class="scene">📥 <b>MP4 Export</b><p class="small">Download your finished video.</p></div>
+</div>
 </div>
 </main>
 
-<footer>CreatorAI Studio © 2026 | AI Video Creation Platform</footer>
+<footer>
+<div class="logo">✦ CreatorAI Studio</div>
+<p>AI Video Creation Platform</p>
+<p class="small">© 2026 CreatorAI Studio. All rights reserved.</p>
+</footer>
 
 <script>
 function generate(){
 const story=document.getElementById('story').value.trim();
-const duration=document.getElementById('duration').value;
+const duration=Number(document.getElementById('duration').value);
 const style=document.getElementById('style').value;
 const language=document.getElementById('language').value;
 const result=document.getElementById('result');
+const status=document.getElementById('status');
+const btn=document.getElementById('generateBtn');
 
 if(!story){
-alert('Please write your story first!');
+alert('Please enter your story first!');
 return;
 }
 
-const sentences=story.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[story];
-const scenes=Math.max(3,Math.min(12,Math.ceil(duration*1.5)));
-result.innerHTML='<h2>🎬 Your Storyboard</h2><p class="small">Style: '+style+' | Language: '+language+' | Requested duration: '+duration+' minute(s)</p>';
+const sentences=(story.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[])
+.map(s=>s.trim()).filter(Boolean);
 
-for(let i=0;i<scenes;i++){
-const start=Math.floor(i*sentences.length/scenes);
-const end=Math.max(start+1,Math.floor((i+1)*sentences.length/scenes));
-const text=sentences.slice(start,end).join(' ').trim()||story;
+if(!sentences.length){
+alert('Please enter a valid story.');
+return;
+}
+
+const sceneCount=Math.min(12,sentences.length);
+result.innerHTML='';
+status.textContent='Storyboard created successfully!';
+btn.disabled=true;
+btn.textContent='Creating...';
+
+const heading=document.createElement('h2');
+heading.textContent='🎬 Your Storyboard';
+result.appendChild(heading);
+
+const info=document.createElement('p');
+info.className='small';
+info.textContent='Style: '+style+' | Language: '+language+' | Requested duration: '+duration+' minutes | Scenes: '+sceneCount;
+result.appendChild(info);
+
+let downloadText='CREATORAI STUDIO STORYBOARD\n\n';
+
+for(let i=0;i<sceneCount;i++){
+const start=Math.floor(i*sentences.length/sceneCount);
+const end=Math.floor((i+1)*sentences.length/sceneCount);
+const sceneText=sentences.slice(start,end).join(' ');
+
 const card=document.createElement('div');
 card.className='scene';
-const heading=document.createElement('h3');
-heading.textContent='Scene '+(i+1);
+
+const title=document.createElement('h3');
+title.textContent='Scene '+(i+1);
+
 const description=document.createElement('p');
-description.textContent=text;
-const details=document.createElement('p');
-details.className='small';
-details.textContent='Visual direction: '+style+' | Voice: '+language;
-card.append(heading,description,details);
+description.textContent=sceneText;
+
+const visual=document.createElement('p');
+visual.className='visual';
+visual.textContent='Visual style: '+style+' | Voice: '+language;
+
+card.append(title,description,visual);
 result.appendChild(card);
+
+downloadText+='SCENE '+(i+1)+'\n'+sceneText+'\nStyle: '+style+'\nVoice: '+language+'\n\n';
 }
 
 const note=document.createElement('p');
 note.className='small';
-note.textContent='Storyboard preview only. AI image generation, voiceover and MP4 rendering will be connected in future versions.';
+note.textContent='Note: This is a storyboard prototype, not a rendered video. Actual AI generation will be added separately.';
 result.appendChild(note);
 
 const download=document.createElement('button');
 download.className='secondary';
-download.textContent='Download Storyboard';
-download.onclick=()=>{
-const content=Array.from(result.querySelectorAll('.scene')).map(x=>x.innerText).join('\n\n');
-const blob=new Blob([content],{type:'text/plain'});
+download.textContent='⬇ Download Storyboard';
+download.onclick=function(){
+const blob=new Blob([downloadText],{type:'text/plain;charset=utf-8'});
 const url=URL.createObjectURL(blob);
 const a=document.createElement('a');
 a.href=url;
@@ -127,6 +193,9 @@ a.click();
 URL.revokeObjectURL(url);
 };
 result.appendChild(download);
+
+btn.disabled=false;
+btn.textContent='✨ Generate Storyboard';
 }
 </script>
 </body>
